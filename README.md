@@ -103,8 +103,38 @@ browser or copy its link.
 ## Install
 
 **Download a prebuilt binary** for your OS/arch from the
-[Releases](https://github.com/zunhdev/azure-pr-viewer/releases) page, extract it,
-and put `prviewer` on your `PATH`.
+[Releases](https://github.com/zunhdev/azure-pr-viewer/releases) page and extract
+the archive (`tar.gz` on macOS/Linux, `zip` on Windows). It contains a single
+executable, `prviewer` (`prviewer.exe` on Windows) — put it somewhere on your
+`PATH` so you can run `prviewer` from any directory:
+
+- **macOS / Linux** — for a system-wide install drop it in `/usr/local/bin`
+  (already on the default `PATH`), or for a user-only install use `~/.local/bin`:
+
+  ```sh
+  # system-wide (asks for your password)
+  sudo install -m 0755 prviewer /usr/local/bin/prviewer
+
+  # or, just for you (make sure ~/.local/bin is on your PATH)
+  mkdir -p ~/.local/bin && install -m 0755 prviewer ~/.local/bin/prviewer
+  ```
+
+  `install` copies the file and sets the executable bit in one step. If you only
+  `cp` it, run `chmod +x prviewer` so it can be launched.
+
+- **Windows** — there's no standard `bin` directory, so create one and add it to
+  your `PATH`. In PowerShell:
+
+  ```powershell
+  $dir = "$env:LOCALAPPDATA\Programs\prviewer"
+  New-Item -ItemType Directory -Force -Path $dir | Out-Null
+  Move-Item -Force .\prviewer.exe $dir
+  # add it to your user PATH (one-time; open a new terminal afterwards)
+  [Environment]::SetEnvironmentVariable(
+    "Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$dir", "User")
+  ```
+
+  Then open a fresh terminal and run `prviewer`.
 
 > The release binaries aren't code-signed yet, so the first launch may be
 > blocked: on **macOS** Gatekeeper says the app "cannot be opened" —
@@ -122,6 +152,11 @@ go install github.com/zunhdev/azure-pr-viewer/cmd/prviewer@latest
 
 ```sh
 git clone https://github.com/zunhdev/azure-pr-viewer && cd azure-pr-viewer
+
+# just run it (no install — compiles to a temp dir, ideal for a quick try):
+go run ./cmd/prviewer --org contoso
+
+# or build a binary into ./bin:
 go build -o bin/prviewer ./cmd/prviewer   # produces ./bin/prviewer
 # or, with mise (see Development): mise run build
 # or install into your GOBIN:
