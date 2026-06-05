@@ -17,9 +17,9 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
           cache: true
@@ -32,16 +32,19 @@ jobs:
 
       - name: Test
         run: go test -race -coverprofile=coverage.out ./...
+        # Force bash on all runners: PowerShell (the windows-latest default)
+        # mis-parses -coverprofile=coverage.out (golang/go#72015).
+        shell: bash
 
   lint:
     name: Lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       # mise installs Go + golangci-lint at the versions pinned in mise.toml,
       # so local and CI run the exact same linter. No version to maintain here.
-      - uses: jdx/mise-action@v2
+      - uses: jdx/mise-action@v4
 
       - run: golangci-lint run
 
@@ -49,8 +52,8 @@ jobs:
     name: Vulnerability scan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: jdx/mise-action@v2
+      - uses: jdx/mise-action@v4
 
       - run: govulncheck ./...
