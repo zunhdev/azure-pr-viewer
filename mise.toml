@@ -1,0 +1,67 @@
+# Single source of truth for the toolchain AND dev tasks.
+#   mise install        # set up the pinned tools
+#   mise tasks          # list available tasks
+#   mise run <task>     # run one (e.g. mise run build)
+# Local dev and CI use the same versions (see .github/workflows/ci.yml).
+[tools]
+go = "1.26.4"
+golangci-lint = "2.11.4"
+goreleaser = "2.16.0"
+gofumpt = "latest"
+"go:golang.org/x/vuln/cmd/govulncheck" = "latest"
+
+[tasks.build]
+description = "Compile the binary into ./bin (embeds version via ldflags)"
+run = [
+  "mkdir -p bin",
+  'go build -ldflags "-X main.version=$(git describe --tags --always --dirty 2>/dev/null || echo dev)" -o bin/prviewer ./cmd/prviewer',
+]
+
+[tasks.run]
+description = "Build and run (pass flags after --, e.g. mise run run -- --org contoso)"
+run = "go run ./cmd/prviewer"
+
+[tasks.test]
+description = "Run all tests"
+run = "go test ./..."
+
+[tasks.vet]
+description = "Static analysis (go vet)"
+run = "go vet ./..."
+
+[tasks.lint]
+description = "Run golangci-lint (config: .golangci.yml)"
+run = "golangci-lint run"
+
+[tasks.fmt]
+description = "Format the code with gofumpt"
+run = "gofumpt -w ."
+
+[tasks.vuln]
+description = "Scan dependencies for known vulnerabilities"
+run = "govulncheck ./..."
+
+[tasks.tidy]
+description = "Tidy go.mod / go.sum"
+run = "go mod tidy"
+
+[tasks.snapshot]
+description = "Build a local release snapshot into ./dist (release dry-run)"
+run = "goreleaser release --snapshot --clean"
+
+[tasks.install]
+description = "Install prviewer to GOBIN / $GOPATH/bin"
+run = "go install ./cmd/prviewer"
+
+[tasks.clean]
+description = "Remove build artifacts"
+run = "rm -rf bin dist"
+
+[tasks.check]
+description = "Format, vet, lint, and test — run before committing"
+run = [
+  "gofumpt -w .",
+  "go vet ./...",
+  "golangci-lint run",
+  "go test ./...",
+]

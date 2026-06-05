@@ -1,0 +1,59 @@
+# GoReleaser v2 configuration. See https://goreleaser.com.
+version: 2
+
+project_name: azure-pr-viewer
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: prviewer
+    main: ./cmd/prviewer
+    binary: prviewer
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+      - -X main.version={{ .Version }}
+      - -X main.commit={{ .Commit }}
+      - -X main.date={{ .Date }}
+
+archives:
+  - id: default
+    formats: [tar.gz]
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files:
+      - README.md
+      - LICENSE
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  use: github
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+
+release:
+  # Create the release as a draft so you can review the generated notes before
+  # clicking Publish on GitHub.
+  draft: true
+  # Tags with a pre-release suffix (e.g. v0.2.0-rc.1) are marked as pre-releases
+  # and not shown as "latest".
+  prerelease: auto

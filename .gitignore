@@ -1,0 +1,52 @@
+# Build artifacts
+/bin/
+/dist/
+/prviewer
+/prviewer.exe
+
+# Compiled Go objects and test binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+
+# Test & profiling output
+coverage.out
+coverage.html
+*.coverprofile
+*.prof
+*.cpu
+*.mem
+
+# Go workspace files (per-developer, not for the repo)
+go.work
+go.work.sum
+
+# Vendored dependencies (this project uses the module cache, not vendoring)
+/vendor/
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+
+# Local Claude Code settings (per-developer, not for the repo)
+.claude/settings.local.json
+
+# Debug logs
+*.log
+
+# Editor cruft (note: shared .vscode/, .zed/ settings are tracked)
+.idea/
+*.swp
+*.swo
+*~
+
+# OS cruft
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+Desktop.ini

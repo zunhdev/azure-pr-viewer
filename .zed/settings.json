@@ -1,0 +1,27 @@
+{
+  "languages": {
+    "Go": {
+      "tab_size": 4,
+      "hard_tabs": true,
+      "format_on_save": "on",
+      "formatter": "language_server",
+      "code_actions_on_format": {
+        "source.organizeImports": true
+      }
+    }
+  },
+  "lsp": {
+    "gopls": {
+      "initialization_options": {
+        "gofumpt": true,
+        "staticcheck": true,
+        "usePlaceholders": true,
+        "hints": {
+          "assignVariableTypes": true,
+          "constantValues": true,
+          "parameterNames": true
+        }
+      }
+    }
+  }
+}

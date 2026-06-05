@@ -1,0 +1,26 @@
+# golangci-lint v2 configuration. See https://golangci-lint.run.
+version: "2"
+
+linters:
+  # "standard" enables errcheck, govet, ineffassign, staticcheck, unused.
+  default: standard
+  enable:
+    - bodyclose # checks HTTP response bodies are closed
+    - gocritic # opinionated correctness/style/performance checks
+    - misspell # common English misspellings in comments
+    - unconvert # unnecessary type conversions
+  exclusions:
+    rules:
+      # Tests may leave errors unchecked and use looser style.
+      - path: _test\.go
+        linters:
+          - errcheck
+
+formatters:
+  enable:
+    - gofumpt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/zunhdev/azure-pr-viewer

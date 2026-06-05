@@ -1,0 +1,33 @@
+{
+  // Use gopls (the official Go language server) for IntelliSense, refactors, etc.
+  "go.useLanguageServer": true,
+
+  // Formatting is handled by gopls; gofumpt enforces a stricter, deterministic style.
+  "gopls": {
+    "formatting.gofumpt": true,
+    "ui.diagnostic.staticcheck": true
+  },
+
+  // Lint with golangci-lint on save (matches CI).
+  "go.lintTool": "golangci-lint",
+  "go.lintOnSave": "package",
+
+  // Run tests with the race detector, mirroring CI.
+  "go.testFlags": ["-race"],
+  "go.testTimeout": "120s",
+
+  "[go]": {
+    "editor.defaultFormatter": "golang.go",
+    "editor.formatOnSave": true,
+    "editor.insertSpaces": false,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+  "[go.mod]": {
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  }
+}
