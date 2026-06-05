@@ -8,9 +8,9 @@ before:
     - go mod tidy
 
 builds:
-  - id: prviewer
-    main: ./cmd/prviewer
-    binary: prviewer
+  - id: azpr
+    main: ./cmd/azpr
+    binary: azpr
     env:
       - CGO_ENABLED=0
     goos:
@@ -40,6 +40,52 @@ archives:
 
 checksum:
   name_template: checksums.txt
+
+# Homebrew Casks are the current GoReleaser way to ship pre-built binaries
+# (the old `brews` formulae are deprecated). Casks are macOS-only; Linux users
+# install via `go install` or the release tarballs.
+homebrew_casks:
+  - name: azpr
+    # The tap repository GoReleaser commits the cask into on each release.
+    # Must already exist on GitHub as a PUBLIC repo named "homebrew-tap".
+    repository:
+      owner: zunhdev
+      name: homebrew-tap
+      # A Personal Access Token (NOT the default GITHUB_TOKEN, which cannot push
+      # to a different repository than the one running the workflow). The same
+      # token is reused for the Scoop bucket below.
+      token: "{{ .Env.TAP_GITHUB_TOKEN }}"
+    homepage: "https://github.com/zunhdev/azure-pr-viewer"
+    description: "A fast terminal dashboard for your Azure DevOps pull requests."
+    binaries:
+      - azpr
+    commit_author:
+      name: goreleaserbot
+      email: bot@goreleaser.com
+    # The binary is unsigned/un-notarized, so strip the quarantine flag on
+    # install — otherwise macOS Gatekeeper would block first launch.
+    hooks:
+      post:
+        install: |
+          if OS.mac?
+            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/azpr"]
+          end
+
+# Scoop manifest for Windows. Installs warning-free (Scoop fetches via the
+# command line, so SmartScreen doesn't flag it). Covers amd64 + arm64.
+scoops:
+  - name: azpr
+    repository:
+      owner: zunhdev
+      # Must already exist on GitHub as a PUBLIC repo named "scoop-bucket".
+      name: scoop-bucket
+      token: "{{ .Env.TAP_GITHUB_TOKEN }}"
+    homepage: "https://github.com/zunhdev/azure-pr-viewer"
+    description: "A fast terminal dashboard for your Azure DevOps pull requests."
+    license: MIT
+    commit_author:
+      name: goreleaserbot
+      email: bot@goreleaser.com
 
 changelog:
   use: github

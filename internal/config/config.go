@@ -68,7 +68,7 @@ func Load(args []string) (Config, error) {
 	applyEnv(&cfg)
 
 	// Flags override everything; their defaults are the values resolved so far.
-	fs := flag.NewFlagSet("prviewer", flag.ContinueOnError)
+	fs := flag.NewFlagSet("azpr", flag.ContinueOnError)
 	org := fs.String("org", cfg.Org, "Azure DevOps organization name")
 	refresh := fs.Duration("refresh", cfg.RefreshInterval, "auto-refresh interval (e.g. 30s, 2m)")
 	notify := fs.Bool("notify", cfg.Notify, "desktop notifications for new reviews/comments (--notify=false to disable)")

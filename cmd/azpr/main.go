@@ -1,4 +1,4 @@
-// Command prviewer is a terminal dashboard for your Azure DevOps pull requests.
+// Command azpr is a terminal dashboard for your Azure DevOps pull requests.
 //
 // It authenticates through the Azure CLI (`az login`), then shows the PRs you
 // created and the PRs assigned to you for review — with status, comment and
@@ -47,7 +47,7 @@ func run(args []string) error {
 			break
 		}
 		if a == "--version" || a == "-version" {
-			fmt.Printf("prviewer %s (commit %s, built %s)\n", version, commit, date)
+			fmt.Printf("azpr %s (commit %s, built %s)\n", version, commit, date)
 			return nil
 		}
 	}
