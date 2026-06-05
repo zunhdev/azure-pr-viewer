@@ -18,7 +18,7 @@ Tools (Go, golangci-lint, gofumpt, goreleaser, govulncheck) AND tasks are
 defined in `mise.toml`. Run `mise install` once, then `mise tasks` to list tasks.
 
 ```sh
-mise run build               # compile to ./bin/prviewer (embeds version via ldflags)
+mise run build               # compile to ./bin/azpr (embeds version via ldflags)
 mise run run -- --org contoso
 mise run test                # go test ./...   (CI runs with -race)
 mise run vet                 # go vet ./...
@@ -36,7 +36,7 @@ Windows, plus `govulncheck`.
 
 Layered, with one testable network seam:
 
-- `cmd/prviewer/main.go` — entrypoint: flags → config → preflight auth → run TUI.
+- `cmd/azpr/main.go` — entrypoint: flags → config → preflight auth → run TUI.
 - `internal/config` — settings resolution (precedence: flags > env > file >
   defaults). Nothing else reads the environment.
 - `internal/azure` — the **only** network layer. `Client.FetchDashboard` is the

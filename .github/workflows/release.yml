@@ -26,4 +26,8 @@ jobs:
           version: "~> v2"
           args: release --clean
         env:
+          # Creates the GitHub Release + uploads assets in THIS repo.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Lets GoReleaser commit into the separate homebrew-tap and
+          # scoop-bucket repos. One PAT granted to both repos.
+          TAP_GITHUB_TOKEN: ${{ secrets.TAP_GITHUB_TOKEN }}

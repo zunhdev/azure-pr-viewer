@@ -1,8 +1,8 @@
 # Build artifacts
 /bin/
 /dist/
-/prviewer
-/prviewer.exe
+/azpr
+/azpr.exe
 
 # Compiled Go objects and test binaries
 *.exe

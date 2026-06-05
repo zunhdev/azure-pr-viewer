@@ -21,7 +21,7 @@ Thanks for your interest in improving `azure-pr-viewer`!
 Tasks are defined in `mise.toml`; run `mise tasks` to list them.
 
 ```sh
-mise run build               # compile to ./bin/prviewer
+mise run build               # compile to ./bin/azpr
 mise run run -- --org <org>  # build & run with flags
 mise run test                # go test ./...
 mise run vet
