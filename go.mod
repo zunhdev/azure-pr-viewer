@@ -10,7 +10,7 @@ require (
 	github.com/gen2brain/beeep v0.11.2
 	github.com/mattn/go-runewidth v0.0.24
 	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c
-	golang.org/x/sync v0.20.0
+	golang.org/x/sync v0.21.0
 )
 
 require (
